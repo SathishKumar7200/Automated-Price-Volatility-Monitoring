@@ -259,20 +259,23 @@ PricePulse/
 
 The main dashboard displays tracked products, target-price alerts, stock availability, price records and monitoring status.
 
-"C:\Users\JOHN\Downloads\ChatGPT Image Dec 31, 2026, 09_48_34 PM.webp"
+<img width="1910" height="1030" alt="image" src="https://github.com/user-attachments/assets/58446bcc-b8ab-4a2a-b5b5-09ab57959788" />
+
 
 
 ### 2. Product Watchlist and Price Trend
 
 Displays products added to the watchlist, configured target prices, product availability and historical price trend overview.
 
-![Product Watchlist](screenshots/watchlist-and-price-trend.webp)
+<img width="1322" height="967" alt="image" src="https://github.com/user-attachments/assets/65484fec-618a-425a-9103-456c728630f2" />
+
 
 ### 3. Add Product and Data Monitoring
 
 Allows users to add products with product ID, product name, retailer URL, target price and alert email. It also provides sample dataset refresh controls and monitoring information.
 
-![Add Product and Monitoring](screenshots/add-product-and-monitoring.webp)
+<img width="531" height="950" alt="image" src="https://github.com/user-attachments/assets/bc5691b1-7612-4b9b-8344-5877340cdba0" />
+
 
 ## Conclusion
 
