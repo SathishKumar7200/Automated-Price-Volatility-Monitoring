@@ -1,4 +1,4 @@
-# PricePulse — Price Volatility Monitoring
+# Automated Price volatility monitoring : A Distributed Scraping and multi-channel Alert Engineering
 
 A Flask-based dashboard for maintaining a product watchlist, setting target prices, viewing sample price history, and identifying products whose latest available in-stock price is at or below the target.
 
