@@ -253,6 +253,26 @@ PricePulse/
 - Deploy the application on cloud infrastructure.
 - Support additional retailers and product categories.
 
+## Application Screenshots
+
+### 1. Price Monitoring Dashboard
+
+The main dashboard displays tracked products, target-price alerts, stock availability, price records and monitoring status.
+
+![PricePulse Dashboard](screenshots/dashboard-overview.webp)
+
+### 2. Product Watchlist and Price Trend
+
+Displays products added to the watchlist, configured target prices, product availability and historical price trend overview.
+
+![Product Watchlist](screenshots/watchlist-and-price-trend.webp)
+
+### 3. Add Product and Data Monitoring
+
+Allows users to add products with product ID, product name, retailer URL, target price and alert email. It also provides sample dataset refresh controls and monitoring information.
+
+![Add Product and Monitoring](screenshots/add-product-and-monitoring.webp)
+
 ## Conclusion
 
 Automated Price Volatility Monitoring provides a foundation for intelligent product price tracking and alert management. By combining a Flask-based dashboard, historical price analysis, target-price matching, and an extensible notification architecture, the project aims to simplify product price monitoring.
