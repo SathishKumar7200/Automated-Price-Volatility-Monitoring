@@ -1,60 +1,268 @@
-# Automated Price volatility monitoring : A Distributed Scraping and multi-channel Alert Engineering
+# Automated Price Volatility Monitoring: A Distributed Scraping and Multi-Channel Alert Engineering
 
-A Flask-based dashboard for maintaining a product watchlist, setting target prices, viewing sample price history, and identifying products whose latest available in-stock price is at or below the target.
+A Flask-based price monitoring and alert management platform designed to maintain product watchlists, set target prices, analyze historical price movements, identify price fluctuations, and support automated price alerts.
 
-## Run on Windows / VS Code
+The project focuses on price tracking, volatility analysis, historical data management, and multi-channel notification engineering.
 
-1. Open this project folder in VS Code.
-2. Open **Terminal → New Terminal**.
-3. Activate the existing virtual environment if it is not already active:
+## Overview
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
+Automated Price Volatility Monitoring provides a centralized dashboard for monitoring product prices and identifying products that meet predefined target-price conditions.
 
-4. Install dependencies:
+The system uses a structured price dataset to display historical price information, compare the latest available in-stock price against user-defined target prices, and identify potential purchasing opportunities.
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
+The architecture is designed to support distributed web scraping and multi-channel alert delivery through email and Telegram integrations.
 
-5. Start the Flask dashboard:
+## Key Features
 
-   ```powershell
-   python watchlist_app.py
-   ```
+- **Product Watchlist Management:** Add, monitor, and remove products.
+- **Target Price Configuration:** Set a desired price for each product.
+- **Price Monitoring Dashboard:** View tracked products and their current available price records.
+- **Price Volatility Analysis:** Identify changes in product prices using historical records.
+- **Historical Price Tracking:** Maintain and visualize product price history.
+- **Target Price Detection:** Identify products whose latest available in-stock price is at or below the configured target.
+- **Price Trend Visualization:** Display historical price movements through charts.
+- **Alert Management:** Support target-price alert processing.
+- **Multi-Channel Alert Architecture:** Designed to support email and Telegram notifications.
+- **Sample Data Refresh:** Reload the available historical CSV dataset.
 
-6. Open **http://127.0.0.1:5000** in your browser.
+## Dashboard Features
 
-Stop the server with `Ctrl+C` in the terminal.
-
-## Dashboard features
+The Flask dashboard provides:
 
 - Dashboard summary cards for tracked products, target hits, stock availability, and stored price records.
-- Add products to the watchlist with product ID, name, retailer URL, target price, and alert email.
-- Show the latest matching price from the supplied CSV snapshot and compare it with the target.
-- Display a price trend chart using the available historical CSV rows.
+- Add products using product ID, product name, retailer URL, target price, and alert email.
+- Show the latest matching price from the supplied CSV snapshot.
+- Compare product prices with configured target prices.
+- Display historical price trends using available CSV records.
 - Remove products from the active watchlist.
-- Reload the sample CSV data using the **Refresh sample data** control.
+- Reload sample CSV data using the Refresh Sample Data control.
 
-## Important data limitation
+## System Architecture
 
-The included `data/clean_prices.csv` is a historical sample dataset (Lowe's USD price records). The dashboard uses this data for development and demonstration. Adding a product to the watchlist does **not** automatically scrape a retailer website, and the sample-data refresh does not fetch live prices. Live multi-retailer scraping and scheduled email/Telegram delivery require separate retailer-specific scraper and notification configuration.
+The application follows a modular architecture consisting of the following components:
 
-## Tests
+1. **Frontend Dashboard:** Provides the interface for product monitoring and watchlist management.
+2. **Flask Backend:** Handles application requests, watchlist operations, and dashboard functionality.
+3. **Price Monitoring Module:** Matches product records and evaluates target-price conditions.
+4. **Data Processing Module:** Reads and processes historical price records from CSV files.
+5. **Database Module:** Manages SQLite storage and CSV data helpers.
+6. **Alert Logic Module:** Identifies products that satisfy configured target-price conditions.
+7. **Notification Module:** Provides SMTP email-building and sending functionality.
 
-Run the existing alert-logic tests with:
+### Architecture Workflow
+
+```text
+          User
+           |
+           v
+    Flask Web Dashboard
+           |
+           v
+    Product Watchlist
+           |
+           v
+     Price Monitoring
+           |
+           v
+    Historical Price Data
+           |
+           v
+     Price Analysis
+           |
+           v
+    Target Price Matching
+           |
+           v
+      Alert Processing
+           |
+      +----+----+
+      |         |
+      v         v
+    Email    Telegram
+```
+
+*Note: The architecture illustrates the intended notification and scraping extensions. The current application uses historical CSV data and does not automatically scrape live retailer prices.*
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Data Processing | Pandas |
+| Database | SQLite |
+| Data Source | CSV Dataset |
+| Visualization | Price Trend Charts |
+| Email Integration | SMTP |
+| Testing | Pytest |
+| Development Environment | Visual Studio Code |
+| Version Control | Git, GitHub |
+
+## Price Volatility Monitoring
+
+Price volatility monitoring helps identify changes in product prices over time.
+
+The system can analyze price changes using the following formula:
+
+**Percentage Price Change**
+
+\[
+\text{Price Change (\%)} =
+\frac{P_t-P_{t-1}}{P_{t-1}}\times100
+\]
+
+Where:
+
+- \(P_t\) = Current product price.
+- \(P_{t-1}\) = Previous product price.
+
+A positive percentage indicates a price increase, while a negative percentage indicates a price decrease.
+
+The target-price matching logic identifies products whose latest available in-stock price is less than or equal to the configured target price.
+
+## Multi-Channel Alert Engineering
+
+The project includes an email notification module and is designed to support multiple notification channels.
+
+| Notification Channel | Purpose |
+|---|---|
+| Email (SMTP) | Build and send price-related email notifications |
+| Telegram | Planned instant price notification integration |
+| Dashboard | Display target-price matches and product status |
+
+The notification architecture can be extended to deliver alerts when a product reaches its configured target price.
+
+## Data Management
+
+The project uses a historical CSV dataset and SQLite database helpers.
+
+**Dataset:** `data/clean_prices.csv`
+
+The included dataset contains historical sample price records from Lowe's in USD.
+
+The dashboard uses these records for development, historical price visualization, and demonstration of price-matching functionality.
+
+## Important Data Limitation
+
+The included `data/clean_prices.csv` is a historical sample dataset.
+
+- The dashboard does not automatically scrape retailer websites when a product is added.
+- Sample-data refresh reloads the available CSV dataset rather than fetching live prices.
+- Live multi-retailer scraping requires retailer-specific scraper implementation.
+- Scheduled email and Telegram delivery require additional notification and configuration setup.
+
+These limitations distinguish the current working implementation from the planned distributed scraping and multi-channel alert architecture.
+
+## Running the Project on Windows / VS Code
+
+### 1. Open the Project
+
+Open the project folder in Visual Studio Code.
+
+### 2. Open Terminal
+
+Select **Terminal → New Terminal**.
+
+### 3. Activate Virtual Environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 5. Start the Flask Dashboard
+
+```powershell
+python watchlist_app.py
+```
+
+### 6. Open in Browser
+
+```text
+http://127.0.0.1:5000
+```
+
+Stop the server using `Ctrl + C` in the terminal.
+
+## Testing and Verification
+
+Run the existing alert-logic tests using:
 
 ```powershell
 python -m pytest -q tests
 ```
 
-## Project structure
+The test suite covers the existing alert-logic functionality.
 
-- `watchlist_app.py` — Flask dashboard and watchlist routes
-- `app.py` — command-line demo alert runner
-- `price_monitor/core.py` — target-price matching and alert logic
-- `price_monitor/database.py` — SQLite and CSV data helpers
-- `price_monitor/emailer.py` — SMTP email builder and sender
-- `data/clean_prices.csv` — sample retailer price dataset
-- `tests/` — alert-logic tests
+Testing areas include:
+
+- Target-price matching.
+- Product price comparison.
+- Alert logic validation.
+- Historical price data processing.
+
+## Project Structure
+
+```text
+PricePulse/
+│
+├── watchlist_app.py
+├── app.py
+├── requirements.txt
+│
+├── price_monitor/
+│   ├── core.py
+│   ├── database.py
+│   └── emailer.py
+│
+├── data/
+│   └── clean_prices.csv
+│
+├── tests/
+│   └── alert logic tests
+│
+└── README.md
+```
+
+### Main Files
+
+| File | Description |
+|---|---|
+| `watchlist_app.py` | Flask dashboard and watchlist routes |
+| `app.py` | Command-line demo alert runner |
+| `price_monitor/core.py` | Target-price matching and alert logic |
+| `price_monitor/database.py` | SQLite and CSV data helpers |
+| `price_monitor/emailer.py` | SMTP email builder and sender |
+| `data/clean_prices.csv` | Historical sample retailer price dataset |
+| `tests/` | Alert-logic tests |
+
+## Future Enhancements
+
+- Implement live web scraping across multiple e-commerce websites.
+- Introduce distributed scraping workers.
+- Implement automated price monitoring schedules.
+- Integrate Telegram bot notifications.
+- Implement scheduled email alerts.
+- Introduce advanced price volatility and anomaly detection.
+- Develop machine learning-based price prediction.
+- Deploy the application on cloud infrastructure.
+- Support additional retailers and product categories.
+
+## Conclusion
+
+Automated Price Volatility Monitoring provides a foundation for intelligent product price tracking and alert management. By combining a Flask-based dashboard, historical price analysis, target-price matching, and an extensible notification architecture, the project aims to simplify product price monitoring.
+
+Future development will focus on distributed scraping, real-time price collection, advanced volatility detection, and multi-channel alert delivery.
+
+---
+
+**Project Title:** Automated Price Volatility Monitoring: A Distributed Scraping and Multi-Channel Alert Engineering
+
+**Developed By:** Sathish Kumar M
+
+**Department:** Artificial Intelligence and Data Science
