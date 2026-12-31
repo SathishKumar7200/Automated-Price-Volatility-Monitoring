@@ -259,7 +259,8 @@ PricePulse/
 
 The main dashboard displays tracked products, target-price alerts, stock availability, price records and monitoring status.
 
-![PricePulse Dashboard](screenshots/dashboard-overview.webp)
+"C:\Users\JOHN\Downloads\ChatGPT Image Dec 31, 2026, 09_48_34 PM.webp"
+
 
 ### 2. Product Watchlist and Price Trend
 
